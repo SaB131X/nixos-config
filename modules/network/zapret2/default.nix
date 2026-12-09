@@ -5,7 +5,7 @@
 {
   services.zapret2 = {
     enable = true;
-    package = inputs.nixpkgs-u.legacyPackages.${pkgs.system}.zapret2;
+    package = inputs.nixpkgs-u.legacyPackages.${pkgs.stdenv.hostPlatform.system}.zapret2;
 
     extraOptions = [
       # bundled with zapret2 itself, no need to keep a copy in ./files
