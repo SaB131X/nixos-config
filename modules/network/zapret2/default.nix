@@ -32,7 +32,7 @@
     profiles.rdp-bypass.parameters = [
       "--filter-udp=3389"
       "--filter-tcp=3389"
-      "--bypass"
+      "--lua-desync=fake:blob=fake_default_tls:tcp_md5"
     ];
     profiles.http.parameters = [
       "--filter-tcp=80"
@@ -108,6 +108,7 @@
 
     profiles.wireguard.parameters = [
       "--filter-l7=wireguard,discord"
+      "--filter-udp=~3389"
       "--hostlist-exclude=${./files/list-exceptions.txt}"
       "--payload=wireguard_initiation,wireguard_cookie,discord_ip_discovery"
       "--lua-desync=fake:blob=0x00000000000000000000000000000000:repeats=2"
