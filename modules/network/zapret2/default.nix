@@ -18,8 +18,7 @@
     # Priority preserves the --new block order of the original script
     # (profiles are first-match-wins).
     profiles = {
-      rdp-udp.priority = 50;
-      rdp-tcp.priority = 50;
+      rdp-bypass.priority = 10;
       http.priority = 100;
       tls-discord.priority = 200;
       tls.priority = 300;
@@ -28,11 +27,10 @@
       discord-stun.priority = 600;
       wireguard.priority = 700;
     };
-    profiles.rdp-udp.parameters = [
+    profiles.rdp-bypass.parameters = [
       "--filter-udp=3389"
-    ];
-    profiles.rdp-tcp.parameters = [
       "--filter-tcp=3389"
+      "--bypass"
     ];
     profiles.http.parameters = [
       "--filter-tcp=80"
