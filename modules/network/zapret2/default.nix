@@ -10,8 +10,8 @@
     extraOptions = [
       "--debug"
       # bundled with zapret2 itself, no need to keep a copy in ./files
-      "--blob=quic_google:${inputs.nixpkgs-u.legacyPackages.${pkgs.stdenv.hostPlatform.system}.zapret2}/share/zapret2/files/fake/quic_initial_www_google_com.bin"
-      "--blob=fake_default_quic:${inputs.nixpkgs-u.legacyPackages.${pkgs.stdenv.hostPlatform.system}.zapret2}/share/zapret2/files/fake/quic_initial_www_google_com.bin"
+      "--blob=quic_google:@${inputs.nixpkgs-u.legacyPackages.${pkgs.stdenv.hostPlatform.system}.zapret2}/share/zapret2/files/fake/quic_initial_www_google_com.bin"
+      #"--blob=fake_default_quic:${inputs.nixpkgs-u.legacyPackages.${pkgs.stdenv.hostPlatform.system}.zapret2}/share/zapret2/files/fake/quic_initial_www_google_com.bin"
       # runs after the default lua libs (extraOptions comes last)
       # "--lua-init=@${./tls-mod.lua}"
     ];
@@ -26,13 +26,15 @@
       tls.priority = 300;
       quic-youtube.priority = 400;
       quic.priority = 500;
-      discord-stun.priority = 600;
+      discord-stun-1.priority = 600;
+      discord-stun-2.priority = 600;
       wireguard.priority = 700;
     };
     profiles.rdp-bypass.parameters = [
       "--filter-udp=3389"
       "--filter-tcp=3389"
-      "--lua-desync=fake:blob=fake_default_tls:tcp_md5"
+      # "--bypass"
+   #   # "--lua-desync=fake:blob=fake_default_tls:tcp_md5"
     ];
     profiles.http.parameters = [
       "--filter-tcp=80"
@@ -107,8 +109,10 @@
     ];
 
     profiles.wireguard.parameters = [
+      #"--filter-udp=~3389"
       "--filter-l7=wireguard,discord"
-      "--filter-udp=~3389"
+      #"--filter-udp=~3389"
+      #"--filter-tcp=~3389"
       "--hostlist-exclude=${./files/list-exceptions.txt}"
       "--payload=wireguard_initiation,wireguard_cookie,discord_ip_discovery"
       "--lua-desync=fake:blob=0x00000000000000000000000000000000:repeats=2"
