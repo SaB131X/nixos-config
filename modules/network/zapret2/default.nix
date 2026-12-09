@@ -1,14 +1,11 @@
 # modules/network/zapret2/default.nix
-{ lib, config, inputs, ... }:
+{ lib, config, pkgs, inputs, ... }:
 # Requires nixpkgs with services.zapret2 (unstable / 26.11+).
 
 {
-  imports = [
-    "${inputs.nixpkgs-u}/nixos/modules/services/networking/zapret2.nix"
-  ];
   services.zapret2 = {
     enable = true;
-    package = inputs.nixpkgs-u.legacyPackages.x86_64-linux.zapret2;
+    package = inputs.nixpkgs-u.legacyPackages.${pkgs.system}.zapret2;
 
     extraOptions = [
       # bundled with zapret2 itself, no need to keep a copy in ./files
