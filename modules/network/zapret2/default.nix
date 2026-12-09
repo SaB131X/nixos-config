@@ -10,9 +10,8 @@
     extraOptions = [
       # bundled with zapret2 itself, no need to keep a copy in ./files
       "--blob=quic_google:${inputs.nixpkgs-u.legacyPackages.${pkgs.stdenv.hostPlatform.system}.zapret2}/share/zapret2/files/fake/quic_initial_www_google_com.bin"
-      "--blob=fake_default_quic:${inputs.nixpkgs-u.legacyPackages.${pkgs.stdenv.hostPlatform.system}.zapret2}/share/zapret2/files/fake/quic_initial_www_google_com.bin"
       # runs after the default lua libs (extraOptions comes last)
-      "--lua-init=fake_default_tls = tls_mod(fake_default_tls,'rnd,rndsni')"
+      "--lua-init=fake_default_tls=tls_mod(fake_default_tls,'rnd,rndsni')"
     ];
 
     # --new and --name are added automatically by the module between profiles.
