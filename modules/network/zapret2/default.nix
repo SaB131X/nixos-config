@@ -105,9 +105,9 @@
     ];
 
     profiles.wireguard.parameters = [
-      "--filter-l7=wireguard,stun,discord"
+      "--filter-l7=wireguard,discord"
       "--hostlist-exclude=${./files/list-exceptions.txt}"
-      "--payload=wireguard_initiation,wireguard_cookie,stun,discord_ip_discovery"
+      "--payload=wireguard_initiation,wireguard_cookie,discord_ip_discovery"
       "--lua-desync=fake:blob=0x00000000000000000000000000000000:repeats=2"
     ];
 
