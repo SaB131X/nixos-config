@@ -19,6 +19,7 @@
     # (profiles are first-match-wins).
     profiles = {
       rdp-udp.priority = 50;
+      rdp-tcp.priority = 50;
       http.priority = 100;
       tls-discord.priority = 200;
       tls.priority = 300;
@@ -29,6 +30,9 @@
     };
     profiles.rdp-udp.parameters = [
       "--filter-udp=3389"
+    ];
+    profiles.rdp-tcp.parameters = [
+      "--filter-tcp=3389"
     ];
     profiles.http.parameters = [
       "--filter-tcp=80"
