@@ -35,9 +35,6 @@
       };
     };
     btop.enable = true;
-    bash = {
-      enable = true;
-    };
     zsh = {
       enable = true;
       enableCompletion = true;
@@ -55,7 +52,6 @@
     atuin = {
       enable = true;
       enableZshIntegration = true;
-      enableBashIntegration = true;
       settings = {
         auto_sync = true;
         sync_frequency = "15m";
@@ -102,7 +98,6 @@
     ghostty = {
       enable = true;
       enableZshIntegration = true;
-      enableBashIntegration = true;
       systemd.enable = true;
       settings = {
         background-opacity = 0.73;

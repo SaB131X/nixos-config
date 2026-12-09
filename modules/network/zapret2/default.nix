@@ -56,8 +56,10 @@
         # "--hostlist=${./files/list-auto.txt}"
         "--hostlist-exclude=${./files/list-exceptions.txt}"
         "--out-range=-d10"
-        "--payload=tls_client_hello"
-        "--lua-desync=multidisorder:pos=2,midsld:seqovl=1"
+        "--payload=discord_ip_discovery,tls_client_hello" # add discord_ip_discovery to help discord with rtc
+        # "--lua-desync=multidisorder:pos=2,midsld:seqovl=1" (ded)
+        "--lua-desync=tcpseg:pos=0,midsld:ip_id=rnd:repeats=1" # (works now)
+        # or --lua-desync=oob:urp=midsld (ded)
       ];
     };
 
@@ -87,11 +89,17 @@
       "--lua-desync=fake:blob=fake_default_quic:repeats=11"
     ];
 
-    profiles.discord-stun.parameters = [
+    profiles.discord-stun-1.parameters = [
       "--filter-udp=50000-65535"
       "--filter-l7=discord,stun"
       "--payload=discord_ip_discovery,stun"
-      "--lua-desync=fake:blob=fake_default_quic:repeats=6"
+      "--lua-desync=fake:blob=fake_default_quic:repeats=5"
+    ];
+    profiles.discord-stun-2.parameters = [
+      "--filter-udp=19294-19344"
+      "--filter-l7=discord,stun"
+      "--payload=discord_ip_discovery,stun"
+      "--lua-desync=fake:blob=fake_default_quic:repeats=5"
     ];
 
     profiles.wireguard.parameters = [
