@@ -1,25 +1,15 @@
 # modules/desktopEnv/cosmic/default.nix
-# Don't ready, don't use it yet
+# Somewhat ready
 { lib, config, pkgs, ... }:
 
 {
-  # here we declare options which we'll use in hosts/laptop/default.nix
-  options.kde = {
-    krdp.enable = lib.mkEnableOption "KDE RDP support";
-    bluedevil.enable = lib.mkEnableOption "Bluetooth (Bluedevil)";
+  options.cosmic = {
+    rdp-server.enable = lib.mkEnableOption "RDP server";
+    rdp-client.enable = lib.mkEnableOption "RDP client";
+    bluetooth.enable = lib.mkEnableOption "Bluetooth";
     audio.enable = lib.mkEnableOption "PipeWire audio";
   };
-  imports = 
-    [ 
-       
-    ];
-  # Each file in nix is options + config underhood.
-  # options make options, config apply them.
-  # By default when you don't use them you just use nixpkgs as a source of options,
-  # and the rest is evaluated as config. 
-  # In our case we have unconditional and conditional parts of config.
-  # mkMerge allows us to resolve that config as one argslist,
-  # where some args won't appear if we don't turn them on
+
   config = lib.mkMerge [
     # Unconditional part
     {
@@ -30,40 +20,29 @@
         displayManager.cosmic-greeter = {
           enable = true;
         };
+        system76-scheduler.enable = true;
       };
-
-      xdg.portal = {
-        enable = true;
-        extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
-      };
-
+      # Raw package actions
       environment = {
         systemPackages = with pkgs; [
-          # KDE Utils
-          kdePackages.kcalc
-          kdePackages.kcharselect
-          kdePackages.kclock
-          kdePackages.ksystemlog
-          kdePackages.sddm-kcm
-          # kdePackages.krdp
-          kdiff3
+          cosmic-ext-tweaks # for better customization
+          kdiff3 # file comparison
           # clipboards
-          wayland-utils
           wl-clipboard
           xclip
-          xdg-desktop-portal
         ];
         cosmic.excludePackages = with pkgs; [
-          cosmic-files
-          cosmic-store
-          cosmic-osk
+          # cosmic-files # yazi used instead in modules/home/default.nix
+          # but it offers dbus interface so firefox can show you dialog screen to select a file
+          # or save smth in dir of your choice so don't disable it
+          cosmic-term  # ghostty used instead in modules/home/default.nix
+          cosmic-store # useless on nixos
+          cosmic-wallpapers # use your own wallpapers
         ];
       };
     }
-    # mkIf enables all of that for the host once kde.krdp.enable = true;
-    # anywhere in the repo. Remember that it requires config as module inputs(2nd line of that file).
-    # Check hosts/laptop/default.nix (~70-80th line) for usage example
-    (lib.mkIf config.cosmic.rdp.enable {
+    # RDP Server
+    (lib.mkIf config.cosmic.rdp-server.enable {
       networking.firewall = {
         enable = true;
         allowedTCPPorts = [ 3389 ];
@@ -71,18 +50,22 @@
       };
       environment.systemPackages = [ pkgs.kdePackages.krdp ];
     })
-    # Same here but for kde.bluedevil.enable
-    (lib.mkIf config.cosmic.bluedevil.enable {
+    # RDP Client
+    (lib.mkIf config.cosmic.rdp-client.enable {
+      # doesn't require firewall setting,
+      # only server must have ports opened 
+      environment.systemPackages = [ pkgs.freerdp ];
+    })
+    # Bluetooth
+    (lib.mkIf config.cosmic.bluetooth.enable {
       hardware.bluetooth = {
         enable = true;
         powerOnBoot = true;
       };
-      environment.systemPackages = [ pkgs.kdePackages.bluedevil ];
     })
+    # Audio
     (lib.mkIf config.cosmic.audio.enable {
-      security.rtkit.enable = true;
       services = {
-        pulseaudio.enable = false;
         pipewire = {
           enable = true;
           alsa.enable = true;
@@ -92,10 +75,6 @@
       };
         # If you want to use JACK applications, uncomment this
         #jack.enable = true;
-
-        # use the example session manager (no others are packaged yet so this is enabled by default,
-        # no need to redefine it in your config for now)
-        #media-session.enable = true;
     })
   ];
 }

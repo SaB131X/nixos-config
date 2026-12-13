@@ -26,8 +26,7 @@
       tls.priority = 300;
       quic-youtube.priority = 400;
       quic.priority = 500;
-      discord-stun-1.priority = 600;
-      discord-stun-2.priority = 600;
+      discord-stun.priority = 600;
       wireguard.priority = 700;
     };
     profiles.rdp-bypass.parameters = [
@@ -95,14 +94,8 @@
       "--lua-desync=fake:blob=fake_default_quic:repeats=11"
     ];
 
-    profiles.discord-stun-1.parameters = [
-      "--filter-udp=50000-65535"
-      "--filter-l7=discord,stun"
-      "--payload=discord_ip_discovery,stun"
-      "--lua-desync=fake:blob=fake_default_quic:repeats=5"
-    ];
-    profiles.discord-stun-2.parameters = [
-      "--filter-udp=19294-19344"
+    profiles.discord-stun.parameters = [
+      "--filter-udp=19294-19344,50000-65535"
       "--filter-l7=discord,stun"
       "--payload=discord_ip_discovery,stun"
       "--lua-desync=fake:blob=fake_default_quic:repeats=5"
@@ -120,7 +113,7 @@
 
     firewall = {
       tcpPorts = [ 80 443 ];
-
+      
       # null = all UDP is routed to zapret2. The Discord media range
       # (50000-65535) can't be expressed via the udpPorts list, and WireGuard
       # initiations target arbitrary server ports, so the profiles'

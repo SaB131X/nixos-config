@@ -2,23 +2,13 @@
 { lib, config, pkgs, ... }:
 
 {
-  # here we declare options which we'll use in hosts/laptop/default.nix
   options.kde = {
-    krdp.enable = lib.mkEnableOption "KDE RDP support";
+    rdp-server.enable = lib.mkEnableOption "KDE RDP server";
+    rdp-client.enable = lib.mkEnableOption "RDP client";
     bluedevil.enable = lib.mkEnableOption "Bluetooth (Bluedevil)";
     audio.enable = lib.mkEnableOption "PipeWire audio";
   };
-  imports = 
-    [ 
-       
-    ];
-  # Each file in nix is options + config underhood.
-  # options make options, config apply them.
-  # By default when you don't use them you just use nixpkgs as a source of options,
-  # and the rest is evaluated as config. 
-  # In our case we have unconditional and conditional parts of config.
-  # mkMerge allows us to resolve that config as one argslist,
-  # where some args won't appear if we don't turn them on
+  
   config = lib.mkMerge [
     # Unconditional part
     {
@@ -31,12 +21,12 @@
           wayland.enable = true;
         };
       };
-
+      # XDG_PORTAL is used to display image on the screen
       xdg.portal = {
         enable = true;
         extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
       };
-
+      # Raw package actions
       environment = {
         systemPackages = with pkgs; [
           # KDE Utils
@@ -61,10 +51,8 @@
         ];
       };
     }
-    # mkIf enables all of that for the host once kde.krdp.enable = true;
-    # anywhere in the repo. Remember that it requires config as module inputs(2nd line of that file).
-    # Check hosts/laptop/default.nix (~70-80th line) for usage example
-    (lib.mkIf config.kde.krdp.enable {
+    # RDP Server
+    (lib.mkIf config.kde.rdp-server.enable {
       networking.firewall = {
         enable = true;
         allowedTCPPorts = [ 3389 ];
@@ -72,7 +60,11 @@
       };
       environment.systemPackages = [ pkgs.kdePackages.krdp ];
     })
-    # Same here but for kde.bluedevil.enable
+    # RDP Client
+    (lib.mkIf config.kde.rdp-client.enable {
+      environment.systemPackages = [ pkgs.freerdp ];
+    })
+    # Bluetooth
     (lib.mkIf config.kde.bluedevil.enable {
       hardware.bluetooth = {
         enable = true;
@@ -80,10 +72,10 @@
       };
       environment.systemPackages = [ pkgs.kdePackages.bluedevil ];
     })
+    # Audio
     (lib.mkIf config.kde.audio.enable {
       security.rtkit.enable = true;
       services = {
-        pulseaudio.enable = false;
         pipewire = {
           enable = true;
           alsa.enable = true;
@@ -93,10 +85,6 @@
       };
         # If you want to use JACK applications, uncomment this
         #jack.enable = true;
-
-        # use the example session manager (no others are packaged yet so this is enabled by default,
-        # no need to redefine it in your config for now)
-        #media-session.enable = true;
     })
   ];
 }

@@ -7,25 +7,13 @@
     target-host.enable = lib.mkEnableOption "Target Host (Remote server that accepts the update)";
     build-host.enable = lib.mkEnableOption "Build Host (Machine that builds system, Self for now)";
   };
-  imports = 
-    [ 
-       
-    ];
-  # Each file in nix is options + config underhood.
-  # options make options, config apply them.
-  # By default when you don't use them you just use nixpkgs as a source of options,
-  # and the rest is evaluated as config. 
-  # In our case we have unconditional and conditional parts of config.
-  # mkMerge allows us to resolve that config as one argslist,
-  # where some args won't appear if we don't turn them on
+  
   config = lib.mkMerge [
     # Unconditional part
     {
       programs.ssh.startAgent = lib.mkForce true;
     }
-    # mkIf enables all of that for the host once deploy.target-host.enable = true;
-    # anywhere in the repo. Remember that it requires config as module inputs(2nd line of that file).
-    # Check hosts/laptop/default.nix (~70-80th line) for usage example
+    # Target Host part (client, a machine that you update)
     (lib.mkIf config.deploy.target-host.enable {
       services.openssh = {
         enable = lib.mkForce true;
@@ -58,7 +46,7 @@
         "@wheel"
       ];
     })
-    # Same here but for deploy.build-host.enable
+    # Build Host part (server, a machine that builds the drv)
     (lib.mkIf config.deploy.build-host.enable {
     })
   ];

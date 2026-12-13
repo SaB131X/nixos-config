@@ -63,7 +63,7 @@
 
   # Enable KDE Desktop Environment
   kde = {
-    krdp.enable = true;
+    rdp-server.enable = true;
     bluedevil.enable = true;
     audio.enable = true;
   };
