@@ -3,6 +3,16 @@
 { lib, config, pkgs, ... }:
 
 {
+  imports = [
+    # Shared stuff
+    ../shared/i18n.nix
+    ../shared/fonts.nix
+    # Options
+    ../shared/rdp.nix
+    ../../services/bluetooth.nix
+    ../../services/audio.nix
+  ];
+
   options.cosmic = {
     rdp-server.enable = lib.mkEnableOption "RDP server";
     rdp-client.enable = lib.mkEnableOption "RDP client";
@@ -26,7 +36,6 @@
       environment = {
         systemPackages = with pkgs; [
           cosmic-ext-tweaks # for better customization
-          kdiff3 # file comparison
           # clipboards
           wl-clipboard
           xclip
@@ -43,38 +52,19 @@
     }
     # RDP Server
     (lib.mkIf config.cosmic.rdp-server.enable {
-      networking.firewall = {
-        enable = true;
-        allowedTCPPorts = [ 3389 ];
-        allowedUDPPorts = [ 3389 ];
-      };
-      environment.systemPackages = [ pkgs.kdePackages.krdp ];
+      desktopEnv.rdp-server.enable = lib.mkDefault true;
     })
     # RDP Client
     (lib.mkIf config.cosmic.rdp-client.enable {
-      # doesn't require firewall setting,
-      # only server must have ports opened 
-      environment.systemPackages = [ pkgs.freerdp ];
+      desktopEnv.rdp-client.enable = lib.mkDefault true;
     })
     # Bluetooth
     (lib.mkIf config.cosmic.bluetooth.enable {
-      hardware.bluetooth = {
-        enable = true;
-        powerOnBoot = true;
-      };
+      desktopEnv.bluetooth.enable = lib.mkDefault true;
     })
     # Audio
     (lib.mkIf config.cosmic.audio.enable {
-      services = {
-        pipewire = {
-          enable = true;
-          alsa.enable = true;
-          alsa.support32Bit = true;
-          pulse.enable = true;
-        };
-      };
-        # If you want to use JACK applications, uncomment this
-        #jack.enable = true;
+      desktopEnv.audio.enable = lib.mkDefault true;
     })
   ];
 }

@@ -1,4 +1,4 @@
-# modules/apps/flatpack/LinOffice/default.nix
+# modules/apps/flatpack/LinOffice.nix
 { lib, config, pkgs, inputs, ... }:
 
 # X86_64 Linux platform only
@@ -6,17 +6,15 @@
   options.apps.linOffice = {
     users = lib.mkOption {
       type = lib.types.listOf lib.types.str;
-      # It's me, change to your user, it'll be applied only if you leave linOffice.users as it is
-      default = [ "sab131x" ];
       # Some examples
       example = [ "sab131x" "alice" ];
       description = "List of users, which will get LinOffice instance from Home Manager";
     };
-    portal = lib.mkOption {
-      type = lib.types.package;
-      default = pkgs.kdePackages.xdg-desktop-portal-kde;
-      example = lib.literalExpression "pkgs.xdg-desktop-portal-gtk";
-      description = "The XDG desktop portal implementation to use for LinOffice (Flatpak). By default uses kde";
+    portals = lib.mkOption {
+      type = lib.types.listOf lib.types.package;
+      # default = pkgs.kdePackages.xdg-desktop-portal-kde;
+      example = [pkgs.xdg-desktop-portal-gtk pkgs.kdePackages.xdg-desktop-portal-kde];
+      description = "The XDG desktop portal implementation to use for LinOffice (Flatpak).";
     };
   };
 
@@ -28,7 +26,7 @@
     services.flatpak.enable = lib.mkDefault true;
     xdg.portal = {
       enable = lib.mkDefault true;
-      extraPortals = [ config.apps.linOffice.portal ];
+      extraPortals = config.apps.linOffice.portals;
       config.common.default = lib.mkDefault "*";
     };
     users.users = lib.genAttrs config.apps.linOffice.users (username: { ... }: {

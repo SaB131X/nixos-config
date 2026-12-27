@@ -18,6 +18,14 @@
     kernelPackages = pkgs.linuxPackages_latest;
   };
 
+  # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
+  # this option makes your flake.lock autoupdate every time you do a rebuild
+  system.autoUpgrade = {
+    enable = true;
+    dates = "weekly";
+  };
+
   # AMD RX500 support
   amdgpu.polaris.enable = true;
 
@@ -25,50 +33,20 @@
     # That's your terminal invitation and it also shows in the network you're connected to.
     # Preferebly don't have same hostName on different hosts to avoid network collisions.
     hostName = "nixws";
-    # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
     networkmanager.enable = true;
     firewall = {
       enable = true;
-      allowedTCPPorts = [ ];
-      allowedUDPPorts = [ 24832 ];
     };
-    # WG Quick / WG client
-    # wg-quick.interfaces.wg0 = {
-    #   configFile = "/etc/wireguard/laptop.conf";
-    # };
   };
 
   # Set your time zone.
   time.timeZone = "Etc/GMT-7";
 
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_AU.UTF-8";
-    LC_IDENTIFICATION = "en_AU.UTF-8";
-    LC_MEASUREMENT = "en_AU.UTF-8";
-    LC_MONETARY = "en_AU.UTF-8";
-    LC_NAME = "en_AU.UTF-8";
-    LC_NUMERIC = "en_AU.UTF-8";
-    LC_PAPER = "en_AU.UTF-8";
-    LC_TELEPHONE = "en_AU.UTF-8";
-    LC_TIME = "en_AU.UTF-8";
-  };
-
-  fonts.packages = with pkgs;[
-    #iosevka
-    nerd-fonts.symbols-only
-  ];
-
-  # Enable KDE Desktop Environment
-  kde = {
-    # krdp.enable = true;
-    bluedevil.enable = true;
+  # Enable Cosmic Desktop Environment
+  cosmic = {
+    rdp-client.enable = true;
     audio.enable = true;
   };
-  # Support for printers
-  services.printing.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."sab131x" = {
@@ -78,19 +56,15 @@
     extraGroups = [ "networkmanager" "wheel" ];
     shell = pkgs.zsh;
   };
-  # Call home-manager here to declare nixdatifier (i plan to move it away later)
-  home-manager.users."sab131x" = { ... }: {
-    imports = [
-      inputs.nixdatifier.homeManagerModules.default
-    ];
-    programs.nixdatifier = {
-      enable = true;
-      autostart = true;
-    };
-  };
+  
   programs = {
     firefox.enable = true;
-    firejail.enable = true;
+    steam = {
+      enable = true;
+      extraCompatPackages = with pkgs; [ proton-ge-bin ];
+      remotePlay.openFirewall = true;
+      dedicatedServer.openFirewall = true;
+    };
     direnv = {
       enable = true;
       nix-direnv.enable = true;
@@ -100,34 +74,27 @@
     zsh.enable = true;
   };
 
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-  # this option makes your flake.lock autoupdate every time you do a rebuild
-  system.autoUpgrade = {
-    enable = true;
-    dates = "weekly";
+  apps = with { thisUser = "sab131x"; }; {
+    zed.users = [ thisUser ];
+    obs-studio.users = [ thisUser ];
   };
 
   environment = {
     systemPackages = with pkgs; [
+      # games
+      deadlock-mod-manager
+      # coding
+      ilspycmd
+      # artwork
+      pixelorama
+      gimp
+      # system tools
       nh
-      # DEV
-      git
-      # SDKs
-      dotnet-sdk_10
-      # LSPs
-      nixd
-      csharp-ls
+      qdiskinfo
+      gsmartcontrol
+      # flake: github:Daaboulex/OCCT-nix
     ];
   };
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
 
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "26.11";

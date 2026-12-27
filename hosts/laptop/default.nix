@@ -18,6 +18,14 @@
     kernelPackages = pkgs.linuxPackages_latest;
   };
   
+  # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
+  # this option makes your flake.lock autoupdate every time you do a rebuild
+  system.autoUpgrade = {
+    enable = true;
+    dates = "weekly";
+  };
+
   # Nvidia RTX 4070 support
   nvidia.laptop.enable = true;
 
@@ -41,34 +49,15 @@
   # Set your time zone.
   time.timeZone = "Etc/GMT-7";
 
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_AU.UTF-8";
-    LC_IDENTIFICATION = "en_AU.UTF-8";
-    LC_MEASUREMENT = "en_AU.UTF-8";
-    LC_MONETARY = "en_AU.UTF-8";
-    LC_NAME = "en_AU.UTF-8";
-    LC_NUMERIC = "en_AU.UTF-8";
-    LC_PAPER = "en_AU.UTF-8";
-    LC_TELEPHONE = "en_AU.UTF-8";
-    LC_TIME = "en_AU.UTF-8";
-  };
-
-  fonts.packages = with pkgs;[
-    #iosevka
-    nerd-fonts.symbols-only
-  ];
-
   # Enable KDE Desktop Environment
   kde = {
     rdp-server.enable = true;
-    bluedevil.enable = true;
+    rdp-client.enable = true;
+    bluetooth.enable = true;
     audio.enable = true;
   };
-  # Support for printers
-  services.printing.enable = true;
+  
+  widgets.nixdatifier.users = [ "sab131x" ];
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."sab131x" = {
@@ -78,19 +67,9 @@
     extraGroups = [ "networkmanager" "wheel" ];
     shell = pkgs.zsh;
   };
-  # Call home-manager here to declare nixdatifier (i plan to move it away later)
-  home-manager.users."sab131x" = { ... }: {
-    imports = [
-      inputs.nixdatifier.homeManagerModules.default
-    ];
-    programs.nixdatifier = {
-      enable = true;
-      autostart = true;
-    };
-  };
+
   programs = {
     firefox.enable = true;
-    firejail.enable = true;
     direnv = {
       enable = true;
       nix-direnv.enable = true;
@@ -100,34 +79,19 @@
     zsh.enable = true;
   };
 
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-  # this option makes your flake.lock autoupdate every time you do a rebuild
-  system.autoUpgrade = {
-    enable = true;
-    dates = "weekly";
+  apps = with { thisUser = "sab131x"; }; {
+    linOffice = {
+      users = [ thisUser ];
+      portals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
+    };
+    zed.users = [ thisUser ];
   };
 
   environment = {
     systemPackages = with pkgs; [
       nh
-      # DEV
-      git
-      # SDKs
-      dotnet-sdk_10
-      # LSPs
-      nil
-      csharp-ls
     ];
   };
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
 
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "26.05";

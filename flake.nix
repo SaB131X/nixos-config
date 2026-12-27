@@ -32,13 +32,14 @@
         # Here you declare which modules that host should use 
         modules = [
           ./hosts/laptop
-          ./modules/nix
-          ./modules/desktopEnv/kde
-          ./modules/hardware/GPUs/nvidia
+          ./modules/nix.nix
+          ./modules/desktopEnv/kde.nix
+          ./modules/hardware/GPUs/nvidia.nix
           ./modules/hardware/zramswap
           ./modules/network/zapret2
           ./modules/deploy
-          ./modules/apps/flatpack/LinOffice
+          ./modules/apps/zed.nix
+          ./modules/apps/flatpack/LinOffice.nix
           # That's the Home Manager installation as a flake module 
           home-manager.nixosModules.home-manager
           {
@@ -64,12 +65,14 @@
         # Here you declare which modules that host should use 
         modules = [
           ./hosts/workstation
-          ./modules/nix
-          ./modules/desktopEnv/kde
-          ./modules/hardware/GPUs/amdgpu
+          ./modules/nix.nix
+          ./modules/desktopEnv/cosmic.nix
+          ./modules/hardware/GPUs/amdgpu.nix
           ./modules/hardware/zramswap
-          ./modules/network/zapret2
           ./modules/deploy
+          ./modules/apps/zed.nix
+          ./modules/apps/obs-studio.nix
+          ./modules/tools/uni.nix
           # Temp stuff untill i install nixos on ws
           {
             fileSystems."/" = nixpkgs.lib.mkDefault {
@@ -88,7 +91,12 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               # That one tells where the Home Manager module is
-              users.sab131x = import ./modules/home;
+              users.sab131x = {
+                imports = [ 
+                  ./modules/home 
+                  ./modules/home/pc.nix
+                ];
+              };
               backupFileExtension = "backup";
             };
           }
@@ -99,7 +107,7 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/wsl
-          ./modules/nix
+          ./modules/nix.nix
           # That's a special module for wsl because without it nix doesn't builds on wsl
           nixos-wsl.nixosModules.wsl
         ];
@@ -114,13 +122,14 @@
     # 1. imports = [inputs.sbxflake.nixosModules.kde]; (if you haven't added it in flake module; adding it in the inputs is still required)
     # 2. kde.audio.enable = true;
     nixosModules = {
-      nix = import ./modules/nix;
+      nix = import ./modules/nix.nix;
       deploy = import ./modules/deploy;
-      kde = import ./modules/desktopEnv/kde;
-      nvidia = import ./modules/hardware/GPUs/nvidia;
-      amdgpu = import ./modules/hardware/GPUs/amdgpu;
+      kde = import ./modules/desktopEnv/kde.nix;
+      cosmic = import ./modules/desktopEnv/cosmic.nix;
+      nvidia = import ./modules/hardware/GPUs/nvidia.nix;
+      amdgpu = import ./modules/hardware/GPUs/amdgpu.nix;
       zramswap = import ./modules/hardware/zramswap;
-      LinOffice = import ./modules/apps/flatpack/LinOffice;
+      LinOffice = import ./modules/apps/flatpack/LinOffice.nix;
     };
 
     # FAST CHECK (CI & LOCAL)
@@ -249,6 +258,7 @@
         nix = moduleCheck "nix" self.nixosModules.nix;
         deploy = moduleCheck "deploy" self.nixosModules.deploy;
         kde = moduleCheck "kde" self.nixosModules.kde;
+        cosmic = moduleCheck "cosmic" self.nixosModules.cosmic;
         nvidia = moduleCheck "nvidia" self.nixosModules.nvidia;
         amdgpu = moduleCheck "amdgpu" self.nixosModules.amdgpu;
         zramswap = moduleCheck "zramswap" self.nixosModules.zramswap;

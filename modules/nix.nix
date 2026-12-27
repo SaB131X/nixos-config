@@ -1,4 +1,4 @@
-# modules/nix/default.nix
+# modules/nix.nix
 { ... }:
 
 {

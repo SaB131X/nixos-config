@@ -2,10 +2,22 @@
 { lib, config, pkgs, ... }:
 
 {
+  imports = [
+    # Shared stuff
+    ../shared/i18n.nix
+    ../shared/fonts.nix
+    # Widgets
+    ../../widgets/nixdatifier.nix
+    # Options
+    ../shared/rdp.nix
+    ../../services/bluetooth.nix
+    ../../services/audio.nix
+  ];
+
   options.kde = {
     rdp-server.enable = lib.mkEnableOption "KDE RDP server";
     rdp-client.enable = lib.mkEnableOption "RDP client";
-    bluedevil.enable = lib.mkEnableOption "Bluetooth (Bluedevil)";
+    bluetooth.enable = lib.mkEnableOption "Bluetooth (Bluedevil)";
     audio.enable = lib.mkEnableOption "PipeWire audio";
   };
   
@@ -43,48 +55,31 @@
           xclip
           xdg-desktop-portal
         ];
-        plasma6.excludePackages = with pkgs; [
-          kdePackages.kpat
-          kdePackages.kmines
-          kdePackages.kmahjongg
-          kdePackages.ksudoku
+        plasma6.excludePackages = with pkgs.kdePackages; [
+          kpat
+          kmines
+          kmahjongg
+          ksudoku
+          kmail
         ];
       };
     }
     # RDP Server
     (lib.mkIf config.kde.rdp-server.enable {
-      networking.firewall = {
-        enable = true;
-        allowedTCPPorts = [ 3389 ];
-        allowedUDPPorts = [ 3389 ];
-      };
-      environment.systemPackages = [ pkgs.kdePackages.krdp ];
+      desktopEnv.rdp-server.enable = lib.mkDefault true;
     })
     # RDP Client
     (lib.mkIf config.kde.rdp-client.enable {
-      environment.systemPackages = [ pkgs.freerdp ];
+      desktopEnv.rdp-client.enable = lib.mkDefault true;
     })
     # Bluetooth
-    (lib.mkIf config.kde.bluedevil.enable {
-      hardware.bluetooth = {
-        enable = true;
-        powerOnBoot = true;
-      };
+    (lib.mkIf config.kde.bluetooth.enable {
+      desktopEnv.bluetooth.enable = lib.mkDefault true;
       environment.systemPackages = [ pkgs.kdePackages.bluedevil ];
     })
     # Audio
     (lib.mkIf config.kde.audio.enable {
-      security.rtkit.enable = true;
-      services = {
-        pipewire = {
-          enable = true;
-          alsa.enable = true;
-          alsa.support32Bit = true;
-          pulse.enable = true;
-        };
-      };
-        # If you want to use JACK applications, uncomment this
-        #jack.enable = true;
+      desktopEnv.audio.enable = lib.mkDefault true;
     })
   ];
 }
