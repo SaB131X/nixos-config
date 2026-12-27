@@ -28,7 +28,7 @@
         # (for x86/x64, aarch (ARM) or darvin (apple@co stuff) CPU's)
         system = "x86_64-linux";
         # That line tells nix that it should pass inputs to everything stated in modules
-        specialArgs = { inherit inputs; hostSystem = "x86_64-linux"; };
+        specialArgs = { inherit inputs; };
         # Here you declare which modules that host should use 
         modules = [
           ./hosts/laptop
@@ -62,7 +62,7 @@
         # (for x86/x64, aarch (ARM) or darvin (apple@co stuff) CPU's)
         system = "x86_64-linux";
         # That line tells nix that it should pass inputs to everything stated in modules
-        specialArgs = { inherit inputs; hostSystem = "x86_64-linux"; };
+        specialArgs = { inherit inputs; };
         # Here you declare which modules that host should use 
         modules = [
           ./hosts/workstation
