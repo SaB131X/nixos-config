@@ -12,6 +12,7 @@
     # Unconditional part
     {
       programs.ssh.startAgent = lib.mkDefault true;
+      services.gnome.gcr-ssh-agent.enable = lib.mkDefault false;
     }
     # Target Host part (client, a machine that you update)
     (lib.mkIf config.deploy.target-host.enable {
