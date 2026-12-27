@@ -16,7 +16,7 @@
 # time and patched with a one-line type change. If nixpkgs ever changes the
 # type definition, evaluation fails loudly instead of silently keeping the
 # stock integer-only behaviour.
-{ config, lib, pkgs, inputs, system, ... }:
+{ config, lib, pkgs, inputs, hostSystem, ... }:
 
 let
   # Expects that zapret2 exists in pkgs (in fact it does on Nixos 26.11/27.05 [Unstable])
@@ -47,6 +47,6 @@ in
   disabledModules = [ "services/networking/zapret2.nix" ];
 
   imports = [
-    (inputs.nixpkgs-u.legacyPackages.${system}.writeText "zapret2.nix" patchedModuleFile)
+    (inputs.nixpkgs-u.legacyPackages.${hostSystem}.writeText "zapret2.nix" patchedModuleFile)
   ];
 }
