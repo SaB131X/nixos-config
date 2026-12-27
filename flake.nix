@@ -130,7 +130,7 @@
       cosmic = import ./modules/desktopEnv/cosmic.nix;
       nvidia = import ./modules/hardware/GPUs/nvidia.nix;
       amdgpu = import ./modules/hardware/GPUs/amdgpu.nix;
-      zramswap = import ./modules/hardware/zramswap;
+      zramswap = import ./modules/hardware/zramswap.nix;
       LinOffice = import ./modules/apps/flatpack/LinOffice.nix;
     };
 
