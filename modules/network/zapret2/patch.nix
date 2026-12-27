@@ -16,12 +16,13 @@
 # time and patched with a one-line type change. If nixpkgs ever changes the
 # type definition, evaluation fails loudly instead of silently keeping the
 # stock integer-only behaviour.
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 let
   # Expects that zapret2 exists in pkgs (in fact it does on Nixos 26.11/27.05 [Unstable])
-  # maybe i can use inputs.nixpkgs-u here but both modules are the same atm
-  stockModuleFile = builtins.readFile "${pkgs.path}/nixos/modules/services/networking/zapret2.nix";
+  # I used nixpkgs-u (unstable branch) here to get newest options anyway
+  nixpkgsPath = inputs.nixpkgs-u.outPath;
+  stockModuleFile = builtins.readFile "${nixpkgsPath}/nixos/modules/services/networking/zapret2.nix";
 
   stockType = "type = lib.types.nullOr (lib.types.listOf lib.types.port);";
   patchedType = "type = lib.types.nullOr (lib.types.listOf (lib.types.either lib.types.port (lib.types.strMatching \"[0-9]+-[0-9]+\")));";
