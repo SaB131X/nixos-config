@@ -1,5 +1,5 @@
 # modules/desktopEnv/shared/fonts.nix
-{...}:
+{ pkgs, ... }:
 
 {
   # Extra symbols
