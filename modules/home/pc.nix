@@ -6,5 +6,6 @@
     obsidian = {
       enable = true;
     };
+    firefox.enable = true;
   };
 }

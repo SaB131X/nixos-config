@@ -36,7 +36,7 @@
           ./modules/desktopEnv/kde.nix
           ./modules/widgets/nixdatifier.nix
           ./modules/hardware/GPUs/nvidia.nix
-          ./modules/hardware/zramswap
+          ./modules/hardware/zramswap.nix
           ./modules/network/zapret2
           ./modules/deploy
           ./modules/apps/zed.nix
@@ -69,7 +69,8 @@
           ./modules/nix.nix
           ./modules/desktopEnv/cosmic.nix
           ./modules/hardware/GPUs/amdgpu.nix
-          ./modules/hardware/zramswap
+          ./modules/hardware/zramswap.nix
+          ./modules/network/zapret2
           ./modules/deploy
           ./modules/apps/zed.nix
           ./modules/apps/obs-studio.nix
