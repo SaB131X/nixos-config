@@ -4,14 +4,14 @@
 {
   imports = [
     # Shared stuff
-    ../shared/i18n.nix
-    ../shared/fonts.nix
+    ./shared/i18n.nix
+    ./shared/fonts.nix
     # Widgets
-    ../../widgets/nixdatifier.nix
+    ../widgets/nixdatifier.nix
     # Options
-    ../shared/rdp.nix
-    ../../services/bluetooth.nix
-    ../../services/audio.nix
+    ./shared/rdp.nix
+    ../services/bluetooth.nix
+    ../services/audio.nix
   ];
 
   options.kde = {
