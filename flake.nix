@@ -40,7 +40,7 @@
           ./modules/network/zapret2
           ./modules/deploy
           ./modules/apps/zed.nix
-          ./modules/apps/flatpack/LinOffice.nix
+          # ./modules/apps/flatpack/LinOffice.nix
           # That's the Home Manager installation as a flake module 
           home-manager.nixosModules.home-manager
           {

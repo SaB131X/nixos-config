@@ -80,10 +80,10 @@
   };
 
   apps = with { thisUser = "sab131x"; }; {
-    linOffice = {
-      users = [ thisUser ];
-      portals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
-    };
+    # linOffice = {
+    #   users = [ thisUser ];
+    #   portals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
+    # };
     zed.users = [ thisUser ];
   };
 
