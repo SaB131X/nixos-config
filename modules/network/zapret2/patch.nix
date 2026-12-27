@@ -47,6 +47,6 @@ in
   disabledModules = [ "services/networking/zapret2.nix" ];
 
   imports = [
-    (inputs.nixpkgs-u.legacyPackages.${hostSystem}.writeText "zapret2.nix" patchedModuleFile)
+    (import (inputs.nixpkgs-u.legacyPackages.${hostSystem}.writeText "zapret2.nix" patchedModuleFile))
   ];
 }
