@@ -34,6 +34,7 @@
           ./hosts/laptop
           ./modules/nix.nix
           ./modules/desktopEnv/kde.nix
+          ./modules/widgets/nixdatifier.nix
           ./modules/hardware/GPUs/nvidia.nix
           ./modules/hardware/zramswap
           ./modules/network/zapret2

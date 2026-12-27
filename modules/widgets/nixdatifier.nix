@@ -1,3 +1,4 @@
+# modules/widgets/nixdatifier.nix
 { lib, config, pkgs, inputs, ... }:
 
 {

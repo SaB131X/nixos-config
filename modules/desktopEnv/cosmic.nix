@@ -1,4 +1,4 @@
-# modules/desktopEnv/cosmic/default.nix
+# modules/desktopEnv/cosmic.nix
 # Somewhat ready
 { lib, config, pkgs, ... }:
 

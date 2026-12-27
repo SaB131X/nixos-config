@@ -1,4 +1,4 @@
-# modules/desktopEnv/kde/default.nix
+# modules/desktopEnv/kde.nix
 { lib, config, pkgs, ... }:
 
 {
@@ -6,8 +6,6 @@
     # Shared stuff
     ./shared/i18n.nix
     ./shared/fonts.nix
-    # Widgets
-    ../widgets/nixdatifier.nix
     # Options
     ./shared/rdp.nix
     ../services/bluetooth.nix
