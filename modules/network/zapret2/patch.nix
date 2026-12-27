@@ -27,7 +27,7 @@ let
   stockType = "type = lib.types.nullOr (lib.types.listOf lib.types.port);";
   patchedType = "type = lib.types.nullOr (lib.types.listOf (lib.types.either lib.types.port (lib.types.strMatching \"[0-9]+-[0-9]+\")));";
 
-  patchedModuleFile =
+  patchedText =
     assert lib.hasInfix stockType stockModuleFile;
     builtins.replaceStrings
       [
@@ -42,11 +42,16 @@ let
         ""
       ]
       stockModuleFile;
+  patchedModulePath =
+    let
+      path = builtins.toFile "zapret2.nix" patchedText;
+    in
+    builtins.seq (builtins.readFile path) path;
 in
 {
   disabledModules = [ "services/networking/zapret2.nix" ];
 
   imports = [
-    (import (inputs.nixpkgs-u.legacyPackages.${hostSystem}.writeText "zapret2.nix" patchedModuleFile))
+    patchedModulePath
   ];
 }
