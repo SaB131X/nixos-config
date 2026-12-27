@@ -17,6 +17,7 @@
 # type definition, evaluation fails loudly instead of silently keeping the
 # stock integer-only behaviour.
 {
+  utils,
   config,
   pkgs,
   lib,
