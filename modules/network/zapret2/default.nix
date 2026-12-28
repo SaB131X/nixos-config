@@ -47,15 +47,10 @@
         "--filter-tcp=443"
         "--filter-l7=tls"
         "--hostlist=${./files/list-discord.txt}"
-        # hosts learned under Windows; new detections go to
-        # /var/lib/zapret2/list-auto.txt
-        # "--hostlist=${./files/list-auto.txt}"
         "--hostlist-exclude=${./files/list-exceptions.txt}"
         "--out-range=-d10"
         "--payload=discord_ip_discovery,tls_client_hello" # add discord_ip_discovery to help discord with rtc
-        # "--lua-desync=multidisorder:pos=2,midsld:seqovl=1" (ded)
-        "--lua-desync=multidisorder:pos=2,midsld:seqovl=1"
-        # or --lua-desync=oob:urp=midsld (ded)
+        "--lua-desync=tcpseg:pos=0,midsld:ip_id=rnd:repeats=1" # (works now)
       ];
     };
     # 2 General TLS (Youtube + autolist)
@@ -65,7 +60,7 @@
       "--hostlist-exclude=${./files/list-exceptions.txt}"
       "--out-range=-d10"
       "--payload=tls_client_hello"
-      "--lua-desync=tcpseg:pos=0,midsld:ip_id=rnd:repeats=1" # (works now)
+      "--lua-desync=multidisorder:pos=2,midsld:seqovl=1"
     ];
     # 3 QUIC General
     profiles.quic.parameters = [
