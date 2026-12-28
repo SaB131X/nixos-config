@@ -17,14 +17,14 @@
     ];
 
     profiles = {
-      http.priority = 100;
-      tls-discord.priority = 200;
-      tls.priority = 300;
-      quic-youtube.priority = 400;
-      quic.priority = 500;
-      discord-stun.priority = 600;
-      wireguard.priority = 700;
+      # http.priority = 100;
+      tls-discord.priority = 150;
+      tls.priority = 200;
+      quic.priority = 400;
+      discord-stun.priority = 500;
+      wireguard.priority = 600;
     };
+    /* Old http profile
     profiles.http.parameters = [
       "--filter-tcp=80"
       "--filter-l7=http"
@@ -34,7 +34,8 @@
       "--lua-desync=fake:blob=fake_default_http:ip_autottl=-2,3-20:ip6_autottl=-2,3-20:tcp_md5"
       "--lua-desync=fakedsplit:ip_autottl=-2,3-20:ip6_autottl=-2,3-20:tcp_md5"
     ];
-
+    */
+    # 1 Discord TLS
     profiles.tls-discord = {
       hosts.autodetect = {
         # Linux replacement for --hostlist-auto: zapret2 appends learned
@@ -53,44 +54,37 @@
         "--out-range=-d10"
         "--payload=discord_ip_discovery,tls_client_hello" # add discord_ip_discovery to help discord with rtc
         # "--lua-desync=multidisorder:pos=2,midsld:seqovl=1" (ded)
-        "--lua-desync=tcpseg:pos=0,midsld:ip_id=rnd:repeats=1" # (works now)
+        "--lua-desync=multidisorder:pos=2,midsld:seqovl=1"
         # or --lua-desync=oob:urp=midsld (ded)
       ];
     };
-
+    # 2 General TLS (Youtube + autolist)
     profiles.tls.parameters = [
       "--filter-tcp=443"
       "--filter-l7=tls"
       "--hostlist-exclude=${./files/list-exceptions.txt}"
       "--out-range=-d10"
       "--payload=tls_client_hello"
-      "--lua-desync=multidisorder:pos=1,midsld:seqovl=1"
+      "--lua-desync=tcpseg:pos=0,midsld:ip_id=rnd:repeats=1" # (works now)
     ];
-
-    profiles.quic-youtube.parameters = [
-      "--filter-udp=443"
-      "--filter-l7=quic"
-      "--hostlist=${./files/list-youtube.txt}"
-      "--hostlist-exclude=${./files/list-exceptions.txt}"
-      "--payload=quic_initial"
-      "--lua-desync=fake:blob=quic_google:repeats=11"
-    ];
-
+    # 3 QUIC General
     profiles.quic.parameters = [
       "--filter-udp=443"
       "--filter-l7=quic"
+      "--hostlist=${./files/list-youtube.txt}"
+      "--hostlist=${./files/list-discord.txt}"
       "--hostlist-exclude=${./files/list-exceptions.txt}"
       "--payload=quic_initial"
       "--lua-desync=fake:blob=fake_default_quic:repeats=11"
     ];
-
+    # 4 Discord VC Traffic
     profiles.discord-stun.parameters = [
       "--filter-udp=19294-19344,50000-65535"
       "--filter-l7=discord,stun"
       "--payload=discord_ip_discovery,stun"
       "--lua-desync=fake:blob=fake_default_quic:repeats=5"
     ];
-
+    # 5 Wireguard Tweaks
     profiles.wireguard.parameters = [
       "--filter-l7=wireguard,discord"
       "--hostlist-exclude=${./files/list-exceptions.txt}"
@@ -99,7 +93,7 @@
     ];
 
     firewall = {
-      tcpPorts = [ 80 443 ];
+      tcpPorts = [ 443 ];
       udpPorts = [ 443 "19294-19344" "50000-65535" ];
     };
   };
