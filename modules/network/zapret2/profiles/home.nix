@@ -18,8 +18,8 @@
       parameters = [
         "--filter-tcp=443"
         "--filter-l7=tls"
-        "--hostlist=${./files/list-discord.txt}"
-        "--hostlist-exclude=${./files/list-exceptions.txt}"
+        "--hostlist=${../files/list-discord.txt}"
+        "--hostlist-exclude=${../files/list-exceptions.txt}"
         "--out-range=-d10"
         "--payload=tls_client_hello"
         "--lua-desync=tcpseg:pos=0,midsld:ip_id=rnd:repeats=1" # (works now)
@@ -36,8 +36,8 @@
       parameters = [
         "--filter-tcp=443"
         "--filter-l7=tls"
-        "--hostlist=${./files/list-youtube.txt}"
-        "--hostlist-exclude=${./files/list-exceptions.txt}"
+        "--hostlist=${../files/list-youtube.txt}"
+        "--hostlist-exclude=${../files/list-exceptions.txt}"
         "--out-range=-d10"
         "--payload=tls_client_hello"
         "--lua-desync=multidisorder:pos=2,midsld:seqovl=1"
@@ -47,9 +47,9 @@
     profiles.quic.parameters = [
       "--filter-udp=443"
       "--filter-l7=quic"
-      "--hostlist=${./files/list-youtube.txt}"
-      "--hostlist=${./files/list-discord.txt}"
-      "--hostlist-exclude=${./files/list-exceptions.txt}"
+      "--hostlist=${../files/list-youtube.txt}"
+      "--hostlist=${../files/list-discord.txt}"
+      "--hostlist-exclude=${../files/list-exceptions.txt}"
       "--payload=quic_initial"
       "--lua-desync=fake:blob=fake_default_quic:repeats=2"
     ];
@@ -63,7 +63,7 @@
     # 5 Wireguard Tweaks
     profiles.wireguard.parameters = [
       "--filter-l7=wireguard,discord"
-      "--hostlist-exclude=${./files/list-exceptions.txt}"
+      "--hostlist-exclude=${../files/list-exceptions.txt}"
       "--payload=wireguard_initiation,wireguard_cookie,discord_ip_discovery"
       "--lua-desync=fake:blob=0x00000000000000000000000000000000:repeats=2"
     ];
