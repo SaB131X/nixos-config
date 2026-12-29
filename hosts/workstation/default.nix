@@ -4,7 +4,7 @@
 {
   imports =
     [ # Include the results of the hardware scan.
-      # ./hardware-configuration.nix
+      ./hardware-configuration.nix
       ./hardware-extras.nix
     ];
 
@@ -96,5 +96,5 @@
   };
 
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "26.11";
+  system.stateVersion = "27.05";
 }

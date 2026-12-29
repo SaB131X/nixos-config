@@ -75,14 +75,6 @@
           ./modules/apps/zed.nix
           ./modules/apps/obs-studio.nix
           ./modules/tools/uni.nix
-          # Temp stuff untill i install nixos on ws
-          {
-            fileSystems."/" = nixpkgs.lib.mkDefault {
-              device = "none";
-              fsType = "tmpfs";
-            };
-            boot.loader.grub.devices = nixpkgs.lib.mkDefault [ "nodev" ];
-          }
           # That's the Home Manager installation as a flake module 
           home-manager.nixosModules.home-manager
           {
