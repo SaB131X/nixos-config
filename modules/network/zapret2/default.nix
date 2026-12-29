@@ -37,6 +37,18 @@
     */
     # 1 Discord TLS
     profiles.tls-discord = {
+      parameters = [
+        "--filter-tcp=443"
+        "--filter-l7=tls"
+        "--hostlist=${./files/list-discord.txt}"
+        "--hostlist-exclude=${./files/list-exceptions.txt}"
+        "--out-range=-d10"
+        "--payload=tls_client_hello" # add discord_ip_discovery to help discord with rtc
+        "--lua-desync=tcpseg:pos=0,midsld:ip_id=rnd:repeats=1" # (works now)
+      ];
+    };
+    # 2 General TLS (Youtube + autolist)
+    profiles.tls = {
       hosts.autodetect = {
         # Linux replacement for --hostlist-auto: zapret2 appends learned
         # hosts to this file at runtime (persisted in /var/lib/zapret2).
@@ -46,22 +58,13 @@
       parameters = [
         "--filter-tcp=443"
         "--filter-l7=tls"
-        "--hostlist=${./files/list-discord.txt}"
+        "--hostlist=${./files/list-youtube.txt}"
         "--hostlist-exclude=${./files/list-exceptions.txt}"
         "--out-range=-d10"
-        "--payload=discord_ip_discovery,tls_client_hello" # add discord_ip_discovery to help discord with rtc
-        "--lua-desync=tcpseg:pos=0,midsld:ip_id=rnd:repeats=1" # (works now)
+        "--payload=tls_client_hello"
+        "--lua-desync=multidisorder:pos=2,midsld:seqovl=1"
       ];
-    };
-    # 2 General TLS (Youtube + autolist)
-    profiles.tls.parameters = [
-      "--filter-tcp=443"
-      "--filter-l7=tls"
-      "--hostlist-exclude=${./files/list-exceptions.txt}"
-      "--out-range=-d10"
-      "--payload=tls_client_hello"
-      "--lua-desync=multidisorder:pos=2,midsld:seqovl=1"
-    ];
+  };
     # 3 QUIC General
     profiles.quic.parameters = [
       "--filter-udp=443"
@@ -70,7 +73,7 @@
       "--hostlist=${./files/list-discord.txt}"
       "--hostlist-exclude=${./files/list-exceptions.txt}"
       "--payload=quic_initial"
-      "--lua-desync=fake:blob=fake_default_quic:repeats=11"
+      "--lua-desync=fake:blob=fake_default_quic:repeats=2"
     ];
     # 4 Discord VC Traffic
     profiles.discord-stun.parameters = [
