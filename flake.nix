@@ -37,7 +37,7 @@
           ./modules/widgets/nixdatifier.nix
           ./modules/hardware/GPUs/nvidia.nix
           ./modules/hardware/zramswap.nix
-          ./modules/network/zapret2
+          ./modules/network/zapret2/profiles/home.nix
           ./modules/deploy
           ./modules/apps/zed.nix
           # ./modules/apps/flatpack/LinOffice.nix
@@ -70,7 +70,7 @@
           ./modules/desktopEnv/cosmic.nix
           ./modules/hardware/GPUs/amdgpu.nix
           ./modules/hardware/zramswap.nix
-          ./modules/network/zapret2
+          ./modules/network/zapret2/profiles/home.nix
           ./modules/deploy
           ./modules/apps/zed.nix
           ./modules/apps/obs-studio.nix
@@ -131,6 +131,7 @@
       nvidia = import ./modules/hardware/GPUs/nvidia.nix;
       amdgpu = import ./modules/hardware/GPUs/amdgpu.nix;
       zramswap = import ./modules/hardware/zramswap.nix;
+      zapret2 = import ./modules/network/zapret2;
       LinOffice = import ./modules/apps/flatpack/LinOffice.nix;
     };
 
@@ -264,6 +265,7 @@
         nvidia = moduleCheck "nvidia" self.nixosModules.nvidia;
         amdgpu = moduleCheck "amdgpu" self.nixosModules.amdgpu;
         zramswap = moduleCheck "zramswap" self.nixosModules.zramswap;
+        zapret2 = moduleCheck "zapret2" self.nixosModules.zapret2;
         LinOffice = moduleForHomeCheck "LinOffice" self.nixosModules.LinOffice;
       };
     };
