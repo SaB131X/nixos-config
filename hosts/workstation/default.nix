@@ -56,7 +56,7 @@
     extraGroups = [ "networkmanager" "wheel" ];
     shell = pkgs.zsh;
   };
-  
+
   programs = {
     steam = {
       enable = true;
@@ -64,6 +64,7 @@
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
     };
+    gamemode.enable = true;
     direnv = {
       enable = true;
       nix-direnv.enable = true;

@@ -12,7 +12,7 @@
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
-
+  # Main m2 nvme, replace once broken
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/b42780b1-5ff6-4860-a344-a9da23f8cd63";
       fsType = "ext4";
@@ -22,6 +22,19 @@
     { device = "/dev/disk/by-uuid/0A14-5368";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
+    };
+
+  # 2Tb hdd
+  fileSystems."/home/sab131x/D" =
+    { device = "/dev/disk/by-uuid/7AD8B4C8D8B48443";
+      fsType = "ntfs3";
+      options = [ "uid=1000" "gid=1000" "umask=000" "exec" "noatime" "windows_names" "nofail" ];
+    };
+  # 500Gb sata ssd
+  fileSystems."/home/sab131x/X" =
+    { device = "/dev/disk/by-uuid/56F0E30DF0E2F1E3";
+      fsType = "ntfs3";
+      options = [ "uid=1000" "gid=1000" "umask=000" "exec" "noatime" "windows_names" "nofail" ];
     };
 
   swapDevices = [ ];
