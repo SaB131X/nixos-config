@@ -15,21 +15,22 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+    nixcord.url = "github:4evy/nixcord";
   };
   # In outputs we declare hosts, packages and other stuff
   # that we get using these packages from inputs
   # in first line we just pass all sources from inputs to the local variable called inputs
   outputs = { self, nixpkgs, nixpkgs-u, nixos-wsl, home-manager, nixdatifier, ...}@inputs: {
-    # nixosConfigurations is used to declare hosts that will be avaliable under 
+    # nixosConfigurations is used to declare hosts that will be avaliable under
     # in nixos-rebuild switch --flake .#hostName
     nixosConfigurations = {
       laptop = nixpkgs.lib.nixosSystem {
-        # That parameter tells nix which packages to use 
+        # That parameter tells nix which packages to use
         # (for x86/x64, aarch (ARM) or darvin (apple@co stuff) CPU's)
         system = "x86_64-linux";
         # That line tells nix that it should pass inputs to everything stated in modules
         specialArgs = { inherit inputs; };
-        # Here you declare which modules that host should use 
+        # Here you declare which modules that host should use
         modules = [
           ./hosts/laptop
           ./modules/nix.nix
@@ -41,7 +42,7 @@
           ./modules/deploy
           ./modules/apps/zed.nix
           # ./modules/apps/flatpack/LinOffice.nix
-          # That's the Home Manager installation as a flake module 
+          # That's the Home Manager installation as a flake module
           home-manager.nixosModules.home-manager
           {
             home-manager = {
@@ -58,12 +59,12 @@
         ];
       };
       workstation = nixpkgs-u.lib.nixosSystem {
-        # That parameter tells nix which packages to use 
+        # That parameter tells nix which packages to use
         # (for x86/x64, aarch (ARM) or darvin (apple@co stuff) CPU's)
         system = "x86_64-linux";
         # That line tells nix that it should pass inputs to everything stated in modules
         specialArgs = { inherit inputs; };
-        # Here you declare which modules that host should use 
+        # Here you declare which modules that host should use
         modules = [
           ./hosts/workstation
           ./modules/nix.nix
@@ -75,7 +76,7 @@
           ./modules/apps/zed.nix
           ./modules/apps/obs-studio.nix
           ./modules/tools/uni.nix
-          # That's the Home Manager installation as a flake module 
+          # That's the Home Manager installation as a flake module
           home-manager.nixosModules.home-manager
           {
             home-manager = {
@@ -86,9 +87,9 @@
               useUserPackages = true;
               # That one tells where the Home Manager module is
               users.sab131x = {
-                imports = [ 
-                  ./modules/home 
+                imports = [
                   ./modules/home/pc.nix
+                  inputs.nixcord.homeModules.nixcord
                 ];
               };
               backupFileExtension = "backup";

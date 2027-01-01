@@ -58,7 +58,7 @@
       "--filter-udp=19294-19344,50000-65535"
       "--filter-l7=discord,stun"
       "--payload=discord_ip_discovery,stun"
-      "--lua-desync=fake:blob=fake_default_quic:repeats=5"
+      "--lua-desync=fake:blob=0x00000000:repeats=2"
     ];
     # 5 Wireguard Tweaks
     profiles.wireguard.parameters = [
