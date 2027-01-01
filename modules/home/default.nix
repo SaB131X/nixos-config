@@ -2,7 +2,7 @@
 { config, pkgs, lib, ... }:
 
 {
-  # Standard home manager settings, 
+  # Standard home manager settings,
   # they tell it which user is using it and where to install stuff
   home = {
     username = "sab131x";
@@ -24,7 +24,7 @@
         };
         # Set repo init parameters
         init = {
-          # in older versions git defaults to 'master' which is 
+          # in older versions git defaults to 'master' which is
           # an unfortunate reference to either a power play or
           # to ownership over someone, you decide, i js prefer 'main'
           defaultBranch = "main";
@@ -113,7 +113,7 @@
       enableZshIntegration = true;
       systemd.enable = true;
       settings = {
-        background-opacity = 0.73;
+        background-opacity = lib.mkDefault 0.73;
         # shell-integration-features = "ssh-env,ssh-terminfo";
       };
     };
